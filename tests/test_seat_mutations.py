@@ -75,3 +75,29 @@ def test_late_closure_cannot_override_newer_base():
     decision = inspect(rows, request, upstream, AT)['decision']
     assert decision["items"] == ["window-4"]
     assert decision["ignored"]["current-name"] == "already_applied"
+
+
+def test_rename_records_former_name_with_superseded_sequence():
+    decision = inspect(deepcopy(ROWS), QUERY, UPSTREAM, AT)['decision']
+    entry = decision['entries']['window-4']
+    assert entry['title'] == 'Window study desk'
+    assert entry['former'] == {'Window desk': 6}
+    assert 'Old wing' not in entry['former']
+
+
+def test_rename_chain_keeps_each_superseded_title():
+    rows = [{'id': 'first-rename', 'seat': 'window-4', 'sequence': 6, 'event': 'rename', 'value': 'Nook'},
+            {'id': 'second-rename', 'seat': 'window-4', 'sequence': 7, 'event': 'rename', 'value': 'Pod'}]
+    decision = inspect(rows, QUERY, UPSTREAM, AT)['decision']
+    entry = decision['entries']['window-4']
+    assert entry['title'] == 'Pod'
+    assert entry['former'] == {'Window desk': 6, 'Nook': 7}
+
+
+def test_reverting_to_original_title_drops_it_from_former_names():
+    rows = [{'id': 'away-rename', 'seat': 'window-4', 'sequence': 6, 'event': 'rename', 'value': 'Nook'},
+            {'id': 'back-rename', 'seat': 'window-4', 'sequence': 7, 'event': 'rename', 'value': 'Window desk'}]
+    decision = inspect(rows, QUERY, UPSTREAM, AT)['decision']
+    entry = decision['entries']['window-4']
+    assert entry['title'] == 'Window desk'
+    assert entry['former'] == {'Nook': 7}

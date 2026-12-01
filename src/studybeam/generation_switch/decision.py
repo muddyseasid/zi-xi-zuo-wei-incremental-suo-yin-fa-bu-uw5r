@@ -18,9 +18,12 @@ def evaluate(rows, request, upstream, at):
         reasons['index'] = 'generation_ambiguous_or_missing'
         return outcome(reasons=reasons, generation=None, seats=[])
     keys = opened['items'][:min(profile['cap'], count_requested)]
+    matched_former = opened.get('former', {})
     seats = []
     for key in keys:
         record = opened['entries'][key]
         seats.append({'seat': key, 'name': record['title'], 'source_sequence': record['sequence'],
-                      'facilities': record['facilities'], 'matched': opened['matches'][key]})
-    return outcome(keys, reasons=reasons, generation=profile['generation'], seats=seats)
+                      'facilities': record['facilities'], 'matched': opened['matches'][key],
+                      'matched_former': matched_former.get(key, [])})
+    return outcome(keys, reasons=reasons, generation=profile['generation'], seats=seats,
+                   aliases=opened.get('aliases', {'recognized': {}, 'contested': {}}))

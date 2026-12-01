@@ -68,3 +68,22 @@ def test_branch_closure_wins_over_available_index_entry():
     decision = inspect(rows, request, upstream, AT)['decision']
     assert decision["items"] == []
     assert decision["reasons"]["window-4"] == "branch_closed"
+
+
+def test_former_name_hit_is_gated_like_any_other_item():
+    rows, request, upstream = deepcopy((ROWS, QUERY, UPSTREAM))
+    index = upstream['seat_postings']
+    index['entries']['window-9'] = {'title': 'River pod', 'terms': ['pod', 'river'],
+                                    'tags': ['power'], 'sequence': 8, 'branch': 'river',
+                                    'closed': False, 'facilities': ['power'],
+                                    'former': {'Window nook': 8}}
+    index['items'] = ['window-4', 'window-9']
+    index['matches']['window-9'] = []
+    index['former'] = {'window-9': ['window']}
+    index['aliases'] = {'recognized': {'window nook': 'window-9'}, 'contested': {}}
+    rows.append({'id': 'nine-policy', 'target': 'window-9', 'kind': 'seat', 'closed': True})
+    decision = inspect(rows, request, upstream, AT)['decision']
+    assert decision['items'] == ['window-4']
+    assert decision['reasons']['window-9'] == 'booking_paused'
+    assert decision['former'] == {}
+    assert decision['aliases'] == index['aliases']

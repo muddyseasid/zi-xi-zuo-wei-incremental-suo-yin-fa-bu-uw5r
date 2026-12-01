@@ -5,6 +5,7 @@ from ..semantics import outcome, words
 
 def fold(entry, changes):
     state = dict(entry, closed=False)
+    former = {}
     ignored = {}
     occurrences = Counter(event['sequence'] for event in changes)
     for event in sorted(changes, key=lambda line: (line['sequence'], line['id'])):
@@ -17,6 +18,7 @@ def fold(entry, changes):
             continue
         kind = event['event']
         if kind == 'rename' and event.get('value') and words(event['value']):
+            former[state['title']] = seq
             state.update(title=event['value'], terms=sorted(set(words(event['value']))))
         elif kind in ('close', 'open'):
             state['closed'] = kind == 'close'
@@ -24,6 +26,8 @@ def fold(entry, changes):
             ignored[event['id']] = 'invalid_mutation'
             continue
         state['sequence'] = seq
+    former.pop(state['title'], None)
+    state['former'] = {name: former[name] for name in sorted(former)}
     return state, ignored
 
 

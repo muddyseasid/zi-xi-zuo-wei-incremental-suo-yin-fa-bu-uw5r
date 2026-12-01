@@ -17,11 +17,17 @@
 | 来源 | 字段（必填，问号为可选） | 使用方式 |
 |---|---|---|
 | `seat_feed` | `branch` text, `title` text, `tags` terms, `sequence` integer | 以分馆和供给流水构建基础座位目录，其他分馆的学习位保持隔离。 |
-| `seat_mutations` | `seat` text, `sequence` integer, `event` text, `value` text? | 按座位流水号应用改名、关闭与恢复，检测缺号和重复序号。 |
+| `seat_mutations` | `seat` text, `sequence` integer, `event` text, `value` text? | 按座位流水号应用改名、关闭与恢复，检测缺号和重复序号。改名把被替换的名称记入座位曾用名。 |
 | `branch_projection` | `branch` text, `tag` text, `in_service` flag, `normalized` text | 按必要设施交集生成当前可被索引的座位集合。 |
-| `seat_postings` | `term` text, `weight` decimal | 按当前在线名称构建词项倒排，按匹配词项权重组合。 |
+| `seat_postings` | `term` text, `weight` decimal | 按当前在线名称构建词项倒排，按匹配词项权重组合；曾用名命中排在当前名命中之后。 |
 | `opening_gate` | `target` text, `kind` text, `closed` flag | 对当前检索命中实施分馆开馆和局部座位预约限制。 |
 | `generation_switch` | `branch` text, `generation` text, `cap` integer | 按当前分馆的代际配置对外签发可预约座位与匹配词项。 |
+
+## 旧称呼检索
+
+改名不会抹掉旧称呼：座位条目携带 `former`（曾用名到停用流水号的映射），查询先列当前名命中，再列仅靠曾用名命中的座位，同一座位只出现一次，相同查询输入的结果顺序一致。曾用名只在当前可索引集合内匹配——已封闭或不再满足所需设施的座位不能借旧称呼回来，其他分馆的旧称呼也不会混入本分馆结果。
+
+同一旧称呼被多个座位占用时，认定给最晚停用该称呼的座位（停用流水号高者，并列时按座位标识字典序），旧称不会同时指向两个座位。`aliases.recognized` 列出本分馆全部旧称认定，`aliases.contested` 说明争议旧称最终认定给谁、哪些座位落选。座位上的 `matched` 是当前名命中词项，`matched_former` 是旧称呼命中词项。
 
 ## 输出
 

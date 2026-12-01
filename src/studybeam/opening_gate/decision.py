@@ -22,5 +22,8 @@ def evaluate(rows, request, upstream, at):
             reasons[key] = 'booking_paused'
         else:
             visible.append(key)
+    matched_former = index.get('former', {})
     return outcome(visible, reasons=reasons, entries=index['entries'], branch=index['branch'],
-                   matches={key: index['matches'][key] for key in visible})
+                   matches={key: index['matches'][key] for key in visible},
+                   former={key: matched_former[key] for key in visible if key in matched_former},
+                   aliases=index.get('aliases', {'recognized': {}, 'contested': {}}))

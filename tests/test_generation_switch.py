@@ -67,3 +67,15 @@ def test_zero_public_capacity_returns_an_empty_generation():
     decision = inspect(rows, request, upstream, AT)['decision']
     assert decision["items"] == []
     assert decision["generation"] == "river-autumn"
+
+
+def test_former_name_match_is_reported_on_the_issued_seat():
+    rows, request, upstream = deepcopy((ROWS, QUERY, UPSTREAM))
+    gate = upstream['opening_gate']
+    gate['matches'] = {'window-4': []}
+    gate['former'] = {'window-4': ['window']}
+    gate['aliases'] = {'recognized': {'window desk': 'window-4'}, 'contested': {}}
+    decision = inspect(rows, request, upstream, AT)['decision']
+    assert decision['seats'][0]['matched'] == []
+    assert decision['seats'][0]['matched_former'] == ['window']
+    assert decision['aliases'] == gate['aliases']

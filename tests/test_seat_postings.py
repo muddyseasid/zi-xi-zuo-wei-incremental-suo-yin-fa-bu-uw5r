@@ -65,3 +65,59 @@ def test_superseded_name_is_absent_from_postings():
     decision = inspect(rows, request, upstream, AT)['decision']
     assert decision["items"] == []
     assert decision["count"] == 0
+
+
+def with_entry(upstream, key, title, terms, former=None):
+    entry = {'title': title, 'terms': terms, 'tags': ['power'], 'sequence': 8,
+             'branch': 'river', 'closed': False, 'facilities': ['power']}
+    if former:
+        entry['former'] = former
+    upstream['branch_projection']['entries'][key] = entry
+    upstream['branch_projection']['items'] = sorted(upstream['branch_projection']['entries'])
+    return upstream
+
+
+def test_former_name_hit_ranks_after_current_name_hit():
+    rows, request, upstream = deepcopy((ROWS, QUERY, UPSTREAM))
+    with_entry(upstream, 'window-9', 'River pod', ['pod', 'river'], former={'Window nook': 8})
+    decision = inspect(rows, request, upstream, AT)['decision']
+    assert decision['items'] == ['window-4', 'window-9']
+    assert decision['matches'] == {'window-4': ['window'], 'window-9': []}
+    assert decision['former'] == {'window-9': ['window']}
+    assert decision['count'] == 2
+    repeat = inspect(rows, request, upstream, AT)['decision']
+    assert repeat['items'] == decision['items']
+
+
+def test_seat_matching_current_and_former_name_appears_once():
+    rows, request, upstream = deepcopy((ROWS, QUERY, UPSTREAM))
+    upstream['branch_projection']['entries']['window-4']['former'] = {'Study alcove': 6}
+    request['query'] = 'window study'
+    decision = inspect(rows, request, upstream, AT)['decision']
+    assert decision['items'] == ['window-4']
+    assert decision['former'] == {}
+
+
+def test_conflicting_former_names_are_attributed_to_the_latest_holder():
+    rows, request, upstream = deepcopy((ROWS, QUERY, UPSTREAM))
+    with_entry(upstream, 'oak-1', 'Birch desk', ['birch', 'desk'], former={'Oak Desk': 4})
+    with_entry(upstream, 'oak-2', 'Maple desk', ['maple', 'desk'], former={'Oak Desk': 9})
+    request['query'] = 'oak'
+    decision = inspect(rows, request, upstream, AT)['decision']
+    assert decision['items'] == ['oak-2']
+    assert decision['aliases']['recognized'] == {'oak desk': 'oak-2'}
+    assert decision['aliases']['contested'] == {'oak desk': {'recognized': 'oak-2',
+                                                             'superseded': ['oak-1']}}
+    repeat = inspect(rows, request, upstream, AT)['decision']
+    assert repeat['items'] == decision['items']
+
+
+def test_contested_alias_tie_breaks_by_seat_identifier():
+    rows, request, upstream = deepcopy((ROWS, QUERY, UPSTREAM))
+    with_entry(upstream, 'oak-2', 'Maple desk', ['maple', 'desk'], former={'Oak Desk': 9})
+    with_entry(upstream, 'oak-1', 'Birch desk', ['birch', 'desk'], former={'Oak Desk': 9})
+    request['query'] = 'oak'
+    decision = inspect(rows, request, upstream, AT)['decision']
+    assert decision['items'] == ['oak-1']
+    assert decision['aliases']['contested'] == {'oak desk': {'recognized': 'oak-1',
+                                                             'superseded': ['oak-2']}}
