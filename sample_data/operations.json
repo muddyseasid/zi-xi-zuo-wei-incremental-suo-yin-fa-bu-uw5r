@@ -1,0 +1,338 @@
+{
+  "effective": "2026-12-01T00:00:00Z",
+  "request": {
+    "query": "window",
+    "branch": "river",
+    "services": [
+      "power"
+    ],
+    "limit": 3,
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "degraded": {
+    "query": "window",
+    "branch": "river",
+    "services": [
+      "scanner"
+    ],
+    "limit": 3,
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "channels": {
+    "seat_feed": [
+      {
+        "id": "window-4",
+        "branch": "river",
+        "title": "Window desk",
+        "tags": [
+          "power",
+          "window"
+        ],
+        "sequence": 5
+      },
+      {
+        "id": "window-7",
+        "branch": "river",
+        "title": "Window carrel",
+        "tags": [
+          "power",
+          "quiet"
+        ],
+        "sequence": 2
+      },
+      {
+        "id": "meadow-8",
+        "branch": "meadow",
+        "title": "Window table",
+        "tags": [
+          "power"
+        ],
+        "sequence": 9
+      },
+      {
+        "id": "invalid-0",
+        "branch": null,
+        "title": "Window desk",
+        "tags": [
+          "power",
+          "window"
+        ],
+        "sequence": 5
+      },
+      {
+        "id": "expired-feed-0",
+        "branch": "river",
+        "title": "Window desk",
+        "tags": [
+          "power",
+          "window"
+        ],
+        "sequence": 5,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-0",
+        "branch": "river",
+        "title": "Window desk",
+        "tags": [
+          "power",
+          "window"
+        ],
+        "sequence": 5
+      },
+      {
+        "id": "ambiguous-0",
+        "branch": "river",
+        "title": "Window desk",
+        "tags": [
+          "power",
+          "window"
+        ],
+        "sequence": 5,
+        "operation": "remove"
+      }
+    ],
+    "seat_mutations": [
+      {
+        "id": "late-old-name",
+        "seat": "window-4",
+        "sequence": 4,
+        "event": "rename",
+        "value": "Old wing"
+      },
+      {
+        "id": "current-name",
+        "seat": "window-4",
+        "sequence": 6,
+        "event": "rename",
+        "value": "Window study desk"
+      },
+      {
+        "id": "close-seven",
+        "seat": "window-7",
+        "sequence": 3,
+        "event": "close"
+      },
+      {
+        "id": "invalid-1",
+        "seat": null,
+        "sequence": 4,
+        "event": "rename",
+        "value": "Old wing"
+      },
+      {
+        "id": "expired-feed-1",
+        "seat": "window-4",
+        "sequence": 4,
+        "event": "rename",
+        "value": "Old wing",
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-1",
+        "seat": "window-4",
+        "sequence": 4,
+        "event": "rename",
+        "value": "Old wing"
+      },
+      {
+        "id": "ambiguous-1",
+        "seat": "window-4",
+        "sequence": 4,
+        "event": "rename",
+        "value": "Old wing",
+        "operation": "remove"
+      }
+    ],
+    "branch_projection": [
+      {
+        "id": "power-live",
+        "branch": "river",
+        "tag": "power",
+        "in_service": true,
+        "normalized": "power"
+      },
+      {
+        "id": "quiet-live",
+        "branch": "river",
+        "tag": "quiet",
+        "in_service": true,
+        "normalized": "quiet"
+      },
+      {
+        "id": "invalid-2",
+        "branch": null,
+        "tag": "power",
+        "in_service": true,
+        "normalized": "power"
+      },
+      {
+        "id": "expired-feed-2",
+        "branch": "river",
+        "tag": "power",
+        "in_service": true,
+        "normalized": "power",
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-2",
+        "branch": "river",
+        "tag": "power",
+        "in_service": true,
+        "normalized": "power"
+      },
+      {
+        "id": "ambiguous-2",
+        "branch": "river",
+        "tag": "power",
+        "in_service": true,
+        "normalized": "power",
+        "operation": "remove"
+      }
+    ],
+    "seat_postings": [
+      {
+        "id": "window",
+        "term": "window",
+        "weight": 3
+      },
+      {
+        "id": "study",
+        "term": "study",
+        "weight": 2
+      },
+      {
+        "id": "invalid-3",
+        "term": null,
+        "weight": 3
+      },
+      {
+        "id": "expired-feed-3",
+        "term": "window",
+        "weight": 3,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-3",
+        "term": "window",
+        "weight": 3
+      },
+      {
+        "id": "ambiguous-3",
+        "term": "window",
+        "weight": 3,
+        "operation": "remove"
+      }
+    ],
+    "opening_gate": [
+      {
+        "id": "river-branch",
+        "target": "river",
+        "kind": "branch",
+        "closed": false
+      },
+      {
+        "id": "seven-policy",
+        "target": "window-7",
+        "kind": "seat",
+        "closed": true
+      },
+      {
+        "id": "invalid-4",
+        "target": null,
+        "kind": "branch",
+        "closed": false
+      },
+      {
+        "id": "expired-feed-4",
+        "target": "river",
+        "kind": "branch",
+        "closed": false,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-4",
+        "target": "river",
+        "kind": "branch",
+        "closed": false
+      },
+      {
+        "id": "ambiguous-4",
+        "target": "river",
+        "kind": "branch",
+        "closed": false,
+        "operation": "remove"
+      }
+    ],
+    "generation_switch": [
+      {
+        "id": "river-public",
+        "branch": "river",
+        "generation": "river-autumn",
+        "cap": 5
+      },
+      {
+        "id": "meadow-public",
+        "branch": "meadow",
+        "generation": "meadow-autumn",
+        "cap": 4
+      },
+      {
+        "id": "invalid-5",
+        "branch": null,
+        "generation": "river-autumn",
+        "cap": 5
+      },
+      {
+        "id": "expired-feed-5",
+        "branch": "river",
+        "generation": "river-autumn",
+        "cap": 5,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-5",
+        "branch": "river",
+        "generation": "river-autumn",
+        "cap": 5
+      },
+      {
+        "id": "ambiguous-5",
+        "branch": "river",
+        "generation": "river-autumn",
+        "cap": 5,
+        "operation": "remove"
+      }
+    ]
+  },
+  "change": {
+    "channel": "seat_mutations",
+    "publication": {
+      "revision": "east-wing-maintenance",
+      "effective": "2026-12-01T08:01:00Z",
+      "expected": "baseline",
+      "mode": "delta",
+      "rows": [
+        {
+          "id": "close-four",
+          "seat": "window-4",
+          "sequence": 7,
+          "event": "close"
+        }
+      ]
+    },
+    "rollback": {
+      "revision": "baseline",
+      "expected": "east-wing-maintenance",
+      "effective": "2026-12-01T08:02:00Z"
+    },
+    "after": "2026-12-01T08:01:00Z",
+    "restored": "2026-12-01T08:02:00Z"
+  }
+}

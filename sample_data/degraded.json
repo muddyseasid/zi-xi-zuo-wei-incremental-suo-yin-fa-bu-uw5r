@@ -1,0 +1,9 @@
+{
+  "query": "window",
+  "branch": "river",
+  "services": [
+    "scanner"
+  ],
+  "limit": 3,
+  "at": "2026-12-01T08:00:00Z"
+}
